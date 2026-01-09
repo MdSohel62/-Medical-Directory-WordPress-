@@ -1,0 +1,68 @@
+<?php
+return array(
+	'title'      => esc_html__( 'Logo Setting', 'doclik' ),
+	'id'         => 'logo_setting',
+	'desc'       => '',
+	'subsection' => false,
+	'fields'     => array(
+		array(
+			'id'       => 'image_favicon',
+			'type'     => 'media',
+			'url'      => true,
+			'title'    => esc_html__( 'Favicon', 'doclik' ),
+			'subtitle' => esc_html__( 'Insert site favicon image', 'doclik' ),
+			'default'  => array( 'url' => get_template_directory_uri() . '/assets/images/favicon.ico' ),
+		),
+		array(
+            'id' => 'normal_logo_show',
+            'type' => 'switch',
+            'title' => esc_html__('Enable Dark Logo', 'doclik'),
+            'default' => true,
+        ),
+		array(
+			'id'       => 'image_normal_logo',
+			'type'     => 'media',
+			'url'      => true,
+			'title'    => esc_html__( 'Logo One', 'doclik' ),
+			'subtitle' => esc_html__( 'Insert site Dark logo image', 'doclik' ),
+			'required' => array( 'normal_logo_show', '=', true ),
+		),
+		array(
+			'id'       => 'normal_logo_dimension',
+			'type'     => 'dimensions',
+			'title'    => esc_html__( ' Logo Dimentions', 'doclik' ),
+			'subtitle' => esc_html__( 'Select Dark Logo Dimentions', 'doclik' ),
+			'units'    => array( 'em', 'px', '%' ),
+			'default'  => array( 'Width' => '', 'Height' => '' ),
+			'required' => array( 'normal_logo_show', '=', true ),
+		),
+		array(
+            'id' => 'normal_logo_show2',
+            'type' => 'switch',
+            'title' => esc_html__('Enable Light Logo', 'doclik'),
+            'default' => true,
+        ),
+		array(
+			'id'       => 'image_normal_logo2',
+			'type'     => 'media',
+			'url'      => true,
+			'title'    => esc_html__( 'Logo Two', 'doclik' ),
+			'subtitle' => esc_html__( 'Insert site Light logo image', 'doclik' ),
+			'required' => array( 'normal_logo_show2', '=', true ),
+		),
+		array(
+			'id'       => 'normal_logo_dimension2',
+			'type'     => 'dimensions',
+			'title'    => esc_html__( ' Logo Dimentions', 'doclik' ),
+			'subtitle' => esc_html__( 'Select Light Dimentions', 'doclik' ),
+			'units'    => array( 'em', 'px', '%' ),
+			'default'  => array( 'Width' => '', 'Height' => '' ),
+			'required' => array( 'normal_logo_show2', '=', true ),
+		),
+		array(
+			'id'       => 'logo_settings_section_end',
+			'type'     => 'section',
+			'indent'      => false,
+		),
+	),
+);

@@ -1,0 +1,168 @@
+<?php
+/**
+ * The Template for displaying product archives, including the main shop page which is a post type archive.
+ *
+ * Override this template by copying it to yourtheme/woocommerce/archive-product.php
+ *
+ * @author 		WooThemes
+ * @package 	WooCommerce/Templates
+ * @version     3.6.0
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
+
+get_header();
+global $wp_query;
+$data  = \DOCLIK\Includes\Classes\Common::instance()->data( 'single' )->get();
+$layout = $data->get( 'layout' );
+$sidebar = $data->get( 'sidebar' );
+$layout = ( $layout ) ? $layout : 'right';
+$sidebar = ( $sidebar ) ? $sidebar : 'default-sidebar';
+if (is_active_sidebar( $sidebar )) {$layout = 'right';} else{$layout = 'full';}
+$class = ( !$layout || $layout == 'full' ) ? 'col-xs-12 col-sm-12 col-md-12' : 'col-xs-12 col-sm-12 col-md-12 col-lg-8';
+if ( class_exists( '\Elementor\Plugin' ) AND $data->get( 'tpl-type' ) == 'e' AND $data->get( 'tpl-elementor' ) ) {
+	echo Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $data->get( 'tpl-elementor' ) );
+} else {
+?>
+
+
+
+	
+	<!--Start breadcrumb area-->     
+<?php if ( $data->get( 'banner' ) ) : ?>
+<section class="breadcrumb-area" style="background-image: url(<?php echo esc_url( $data->get( 'banner' ) ); ?>);">
+<?php else : ?>	
+<section class="breadcrumb-area" style="background-image: url(<?php echo esc_url(get_template_directory_uri().'/assets/images/banner.jpg');?>);">	
+<?php endif; ?>	
+    <div class="border-box">
+        <ul>
+            <li></li>
+            <li class="middle"></li>
+            <li></li>
+        </ul>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="inner-content text-center clearfix">
+                    <div class="title wow slideInDown animated" data-wow-delay="0.3s" data-wow-duration="1500ms">
+                       <h2><?php if( $data->get( 'title' ) ) echo wp_kses( $data->get( 'title' ), true ); else( wp_title( '' ) ); ?></h2>
+                    </div>
+                    <div class="breadcrumb-menu wow slideInUp animated" data-wow-delay="0.3s" data-wow-duration="1500ms">
+                        <ul class="clearfix">
+                            <?php echo doclik_the_breadcrumb(); ?>
+                        </ul>    
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+ <section class="blog-list-style1-area bokkor_shop_main">
+    <div class="container">
+        <div class="row">			
+			<!-- sidebar area -->
+          
+			<!-- sidebar area -->
+			
+			 <div class="content-side col-md-12 col-sm-12">
+            	<div class="our-shop ">
+				<?php if ( apply_filters( 'woocommerce_show_page_title', true ) ) : ?>
+                	
+                    <!--Sort By-->
+                    <div class="items-sorting row m-0 justify-content-between">
+                        <div class="text">
+                            <?php woocommerce_result_count(); ?>
+                        </div>
+                        <form action="#">
+                            <div class="form-group">
+                                <?php
+									/**
+									 * woocommerce_before_shop_loop hook
+									 *
+									 * @hooked woocommerce_result_count - 20
+									 * @hooked woocommerce_catalog_ordering - 30
+									 */
+									do_action( 'woocommerce_before_shop_loop' );
+								?>
+                            </div>
+                        </form>
+                    </div>
+                    
+                <?php endif; ?>
+				<?php
+                    /**
+                     * woocommerce_before_main_content hook
+                     *
+                     * @hooked woocommerce_output_content_wrapper - 10 (outputs opening divs for the content)
+                     * @hooked woocommerce_breadcrumb - 20
+                     */
+                    do_action( 'woocommerce_before_main_content' );
+                ?>
+                
+                <?php
+                    /**
+                     * woocommerce_archive_description hook
+                     *
+                     * @hooked woocommerce_taxonomy_archive_description - 10
+                     * @hooked woocommerce_product_archive_description - 10
+                     */
+                    do_action( 'woocommerce_archive_description' );
+                ?>
+                
+				<?php if ( have_posts() ) : ?>
+            
+					<?php woocommerce_product_loop_start(); ?>
+        
+                        <?php woocommerce_product_subcategories(); ?>
+        
+                        <?php while ( have_posts() ) : the_post(); ?>
+        
+                            <?php wc_get_template_part( 'content', 'product' ); ?>
+        
+                        <?php endwhile; // end of the loop. ?>
+        
+                    <?php woocommerce_product_loop_end(); ?>
+        
+                    <?php
+                        /**
+                         * woocommerce_after_shop_loop hook
+                         *
+                         * @hooked woocommerce_pagination - 10
+                         */
+                        do_action( 'woocommerce_after_shop_loop' );
+                    ?>
+        
+                <?php elseif ( ! woocommerce_product_subcategories( array( 'before' => woocommerce_product_loop_start( false ), 'after' => woocommerce_product_loop_end( false ) ) ) ) : ?>
+        
+                    <?php wc_get_template( 'loop/no-products-found.php' ); ?>
+        
+                <?php endif; ?>
+                
+				<?php
+                    /**
+                     * woocommerce_after_main_content hook
+                     *
+                     * @hooked woocommerce_output_content_wrapper_end - 10 (outputs closing divs for the content)
+                     */
+                    do_action( 'woocommerce_after_main_content' );
+                ?>
+	
+				</div>
+            </div>
+            <!-- sidebar area -->
+            
+    		<!--Sidebar-->
+    
+		</div>
+	</div>
+</section>
+
+<?php
+}
+get_footer( 'shop' );
